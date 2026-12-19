@@ -3,7 +3,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Sambhal</title>
 <link rel="manifest" href="manifest.json"><meta name="theme-color" content="#4f46e5"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;600;700&family=Hind:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet">
+
+
 <style>
 :root{--bg:#f3f5f9;--card:#fff;--tx:#1b2330;--mu:#6b7686;--pr:#2f5bea;--bd:#e1e6ee;--ok:#1f9d55;--wn:#d98a00;--er:#d64545}
 [data-theme=dark]{--bg:#0f141c;--card:#18202c;--tx:#e8edf5;--mu:#93a0b3;--pr:#6f93ff;--bd:#27313f}
@@ -2013,6 +2014,13 @@ body:has(.hmin) #q{display:none}
 
 .hmin .hm-in span svg,#otov .otk svg{width:50px;height:50px;stroke-width:1.6}
 .hmin .hm-r svg,.hmin .hm-q svg{width:1.1em;height:1.1em;vertical-align:-2px;margin-right:4px}
+.emp{text-align:center;padding:26px 18px;border:1.5px dashed var(--bd,#d9dce3);border-radius:16px;margin:12px 0;color:var(--mu,#6b7280)}
+.emp::before{content:'';display:block;width:46px;height:46px;margin:0 auto 10px;border-radius:50%;background:var(--bd,#e5e7eb) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 13l3-8h12l3 8v6H3z'/%3E%3Cpath d='M3 13h5l1 3h6l1-3h5'/%3E%3C/svg%3E") center/26px no-repeat;opacity:.9}
+.emp .empb{margin-top:12px}
+
+#otov .otlg{display:flex;gap:8px;justify-content:center;margin-top:14px}
+#otov .otlc{background:rgba(255,255,255,.1);color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:20px;padding:8px 16px;font-size:15px;font-weight:600;min-height:40px}
+#otov .otlc.on{background:#fff;color:#111;border-color:#fff}
 
 </style>
 <script>
@@ -2546,17 +2554,17 @@ const vt=V.tools;V.tools=()=>{let h=vt();if((($('#q')||{}).value||'').trim())ret
 (()=>{
 const L=(e,m)=>S.set.lang=='mr'?m:e,m0=n=>'₹'+Math.round(n).toLocaleString('en-IN'),mo=h=>{$('#mb').innerHTML=h;$('#m').style.display='flex'};
 const DIG='०१२३४५६७८९',dg=s=>String(s||'').replace(/[०-९]/g,c=>DIG.indexOf(c));
-const REM=/(विसरू\s*नको|विसरू\s*नका|लक्षात\s*ठेव(?:ा)?|don'?t\s+forget(?:\s+to)?|set\s+(?:a\s+)?reminder(?:\s+(?:for|to))?|रिमाइंडर\s+लावा?|रिमाइंड\s+मी\s+टू|आठवण\s*करून\s*दे|आठवण\s*करा|आठवण\s*कर|आठवण\s*ठेव|आठवण|रिमाइंड\s*करा|रिमाइंड\s*कर|रिमाइंडर|रिमाईंड\s*कर|रिमाइंड|reminder|remind\s*me(?:\s*to)?|remind)/gi;
+const REM=/(याद\s*दिला\s*देना|याद\s*दिला(?:ओ|ना|दो|ये|एं)?|याद\s*रखना|रिमाइंड\s*करो|भूलना\s*मत|भूलना\s*नहीं|भूल\s*मत\s*जाना|विसरू\s*नको|विसरू\s*नका|लक्षात\s*ठेव(?:ा)?|don'?t\s+forget(?:\s+to)?|set\s+(?:a\s+)?reminder(?:\s+(?:for|to))?|रिमाइंडर\s+लावा?|रिमाइंड\s+मी\s+टू|आठवण\s*करून\s*दे|आठवण\s*करा|आठवण\s*कर|आठवण\s*ठेव|आठवण|रिमाइंड\s*करा|रिमाइंड\s*कर|रिमाइंडर|रिमाईंड\s*कर|रिमाइंड|reminder|remind\s*me(?:\s*to)?|remind)/gi;
 let LAST=[],rec=null;
 const NOISE=/^(?:अरे\s+बाबा|अरे|बर|हं|हां|ओके|ok|okay|please|प्लीज|मला|आज|today|मी|हे|ते)(?=\s|$)\s*/i;
 const PASTV=/(घेतलं|भरलं|झालं|केलं|दिलं|लागले|पडले|गेले|उडवले|भरले|भरला|भरली|घेतला|घेतले|घेतली|खाल्ले|खाल्ला|प्यायलो|प्यायले|झाले|झाला|केला|केले|दिले|दिला|filled|had|bought|spent|paid|kharch|खर्च)/i;
-const STOP=/(?:^|\s)(?:घेतलं|भरलं|झालं|केलं|दिलं|लागले|गेले|उडवले|by|card|upi|via|gpay|गुगल|पे|फोन|ने|कॅश|कार्डने|यूपीआयने|आज|काल|yesterday|today|so|ok|खर्च|झाले|झाला|झाली|भरले|भरला|भरली|घेतला|घेतले|घेतली|दिले|दिला|दिली|साठी|चा|चे|ची|च्या|spent|paid|bought|for|on|had|cost|ke|ka|ki|pe|kharch|diye|de|rupaye|rupay|pay|filled|i|just|liye|ला|वर|आहे|आहेत|पडले|सकाळी|दुपारी|रात्री|संध्याकाळी|आत्ताच|मघाशी|आज|म्हणजे|रुपये|रु|rs|rupees|rupee)(?=\s|$)/gi;
-const GRO2=/(अंडी|अंडे|eggs?|bread|ब्रेड|soap|साबण|salt|टूथपेस्ट|toothpaste|detergent|डिटर्जंट|biscuit|बिस्किट|पनीर|तूप|ghee|butter|लोणी|मसाला|हळद|जिरे|मोहरी|किराणा|राशन|ration|grocer|भाजी|फळे|फळ|दूध|milk|vegetable|तेल|साखर|पीठ|तांदूळ|rice|sugar|oil|flour|डाळ|कांदा|बटाटा|मीठ|चहा पत्ती|gift)/i,BUY2=/(पाहिजे|हवे|हवा|हवी|यादीत\s+टाका|add\s+.+\s+to\s+(?:the\s+)?list|आणायचा|आणायचे|आणायचं|आणायची|आणायला|आणावे|आणावा|आणा|घ्यायचे|घ्यायचं|घ्यायचा|घ्यायची|घ्यायला|लागेल|लागते|buy|need to get|to buy|get)/i;
+const STOP=/(?:^|\s)(?:घेतलं|भरलं|झालं|केलं|दिलं|लागले|गेले|उडवले|by|card|upi|via|gpay|गुगल|पे|फोन|ने|कॅश|कार्डने|यूपीआयने|आज|काल|yesterday|today|so|ok|खर्च|झाले|झाला|झाली|भरले|भरला|भरली|घेतला|घेतले|घेतली|दिले|दिला|दिली|साठी|चा|चे|ची|च्या|spent|paid|bought|for|on|had|cost|ke|ka|ki|pe|kharch|diye|de|rupaye|rupay|pay|filled|i|just|liye|ला|वर|आहे|आहेत|पडले|सकाळी|दुपारी|रात्री|संध्याकाळी|आत्ताच|मघाशी|आज|म्हणजे|रुपये|रु|rs|rupees|rupee|चं|च|ंचं|ंचे|ंचा|ंची|पयं|रूपये|रूपया|रुपया|रूपयाचं|रुपयाचं|रुपयेचं|रूपयांचं)(?=\s|$)/gi;
+const GRO2=/(चावल|चीनी|प्याज|आलू|सब्जी|अंडे|साबुन|आटा|नमक|onions?|potatoes?|rice|sugar|milk|oil|vegetables?|dal|atta|flour|बटाटे|बटाटा|कांदे|कांदा|पोहे|चहा\s*पावडर|चहापावडर|साबण|टूथपेस्ट|गहू|मीठ|बिस्किटे|ब्रेड|पनीर|दही|लोणी|लसूण|कोथिंबीर|तूप|ताक|रवा|मैदा|बेसन|साबुदाणा|शेंगदाणे|हळद|मसाला|जिरे|मोहरी|हरभरा|वाटाणा|अंडी|अंडे|eggs?|bread|ब्रेड|soap|साबण|salt|टूथपेस्ट|toothpaste|detergent|डिटर्जंट|biscuit|बिस्किट|पनीर|तूप|ghee|butter|लोणी|मसाला|हळद|जिरे|मोहरी|किराणा|राशन|ration|grocer|भाजी|फळे|फळ|दूध|milk|vegetable|तेल|साखर|पीठ|तांदूळ|rice|sugar|oil|flour|डाळ|कांदा|बटाटा|मीठ|चहा पत्ती|gift)/i,BUY2=/(चाहिए|चाहिये|लाना\s*है|लानी\s*है|खत्म|ख़त्म|finished|ran\s+out|out\s+of|पाहिजे|हवे|हवा|हवी|यादीत\s+टाका|add\s+.+\s+to\s+(?:the\s+)?list|आणायचा|आणायचे|आणायचं|आणायची|आणायला|आणावे|आणावा|आणा|घ्यायचे|घ्यायचं|घ्यायचा|घ्यायची|घ्यायला|लागेल|लागते|buy|need to get|to buy|get)/i;
 const TIMEW=/(वाजता|वाजले|बजे|\bam\b|\bpm\b|a\.m|p\.m|\bat\s+\d|(?:उद्या|परवा|tomorrow)\b)/i;
 function norm2(seg){let m=false;seg=seg.replace(/(\d+(?:\.\d+)?)\s*[kK]\b/g,(z,n)=>String(Math.round(n*1000))).replace(/(\d),(\d{3})/g,'$1$2');
  seg=seg.replace(/(?:₹|\brs\.?|\binr\b|रु\.?)\s*(\d+(?:\.\d+)?)/ig,(z,n)=>{m=true;return ' '+n+' '}).replace(/(\d+(?:\.\d+)?)\s*(?:\/-|₹|\brs\.?(?![a-z])|\binr\b|रुपयांचे|रुपयांचा|रुपयांची|रुपयांत|रुपयांना|रुपयात|रुपयाला|रुपयाचा|रुपयाचे|रुपये|रुपए|रुपया|रुपैये|rupees?|rupaye|rupay|रु\.?)/ig,(z,n)=>{m=true;return ' '+n+' '});
  seg=seg.replace(/\s+/g,' ').trim();return [seg,m]}
-const ITEMX=/(चॉकलेट|इडली|पोहे|फी|बिर्याणी|डोसा|भेळ|मिसळ|चिकन|मटण|ज्यूस|लस्सी|कपडे|चप्पल|पुस्तक|पेन|गिफ्ट|सिनेमा|सलून|औषध|विमा|हप्ता|बिल|तिकीट|रिचार्ज|सिलिंडर|जेवण|नाश्ता|फळे|समोसा|पाणीपुरी|आईस्क्रीम|पिझ्झा|वडापाव|चहा|कॉफी|snacks|dosa|haircut|salon|idli|gym|जिम|taxi|टॅक्सी|netflix|ओला|ola|uber|fruits|sandwich|cream|subscription|metro|cab|rent|भाडे|insurance|shoes|petrol|chocolate|lunch|dinner|pizza|burger|juice|coffee|tea|gift|ticket|fees?|bill)/i;
+const ITEMX=/(पूजा\s*साहित्य|पूजासाहित्य|पासला|ट्रेन|बसपास|दान|साहित्य|पावडर|पगार|मेंटेनन्स|मंदिर|देणगी|दानपेटी|चष्मा|चष्म्|केस\s*कापा|कापाय|दाढी|इस्त्री|लॉन्ड्री|शिकवणी|वह्या|पुस्तके|साडी|शर्ट|बूट|औषधे|इंजेक्शन|तपासणी|दवाखाना|हॉटेल|पार्टी|फुले|पूजा\s*साहित्य|सहल|पार्सल|ऑर्डर|इंटरनेट|नेटफ्लिक्स|सिनेमा|जिम|विमा|हप्ता|सर्व्हिसिंग|पंक्चर|टोल|पार्किंग|टॅक्स|सोसायटी|वीज|पाणी|गॅस|किराणा|भाजी|धान्य|तेल|तांदूळ|डाळ|साखर|बिस्किट|वडापाव|केक|टॅक्सी|कॅब|ऑटो|चॉकलेट|इडली|पोहे|फी|बिर्याणी|डोसा|भेळ|मिसळ|चिकन|मटण|ज्यूस|लस्सी|कपडे|चप्पल|पुस्तक|पेन|गिफ्ट|सिनेमा|सलून|औषध|विमा|हप्ता|बिल|तिकीट|रिचार्ज|सिलिंडर|जेवण|नाश्ता|फळे|समोसा|पाणीपुरी|आईस्क्रीम|पिझ्झा|वडापाव|चहा|कॉफी|cng|सीएनजी|laundry|लॉन्ड्री|movie|मूव्ही|मेडिकल|medical|कॅब|उबर|ऑटो|रिक्षा|rickshaw|मेट्रो|पार्किंग|parking|कापले|salary|maid|toll|टोल|bus|बस|train|ट्रेन|मेस|mess|tiffin|डबा|snacks|dosa|haircut|salon|idli|gym|जिम|taxi|टॅक्सी|netflix|ओला|ola|uber|fruits|sandwich|cream|subscription|metro|cab|rent|भाडे|insurance|shoes|petrol|chocolate|lunch|dinner|pizza|burger|juice|coffee|tea|gift|ticket|fees?|bill)/i;
 const isPerson=w=>w&&!(window.IQ&&IQ.guessCat&&IQ.guessCat(w))&&!GRO2.test(w)&&!ITEMX.test(w);
 function udhOf(s,amt){const tk=s.split(' ');let m;
  const vi=tk.findIndex(w=>/^(?:दिले|दिला|दिली|दिलं)$/.test(w));
@@ -2581,22 +2589,23 @@ function parse(text){const out=[];text=dg(text).replace(/\b(rs|inr)\.(?=\s|\d|$)
   for(const sub of(hadRem?[seg]:splitSeg(seg)))one(sub,hadRem,cur,out)}
  return out}
 function due(seg){const r0=window.__vx(seg),y=r0&&r0[0];return(y&&y.k=='task')?y:null}
-const BUYSHOP=/(पाहिजे|हवे|हवा|हवी|यादीत\s+टाका|to\s+(?:the\s+)?list|आणायचा|आणायचे|आणायचं|आणायची|आणायला|आणावे|आणावा|आणा|लागेल|लागते|buy|need to get|to buy)/i,rnHit2=seg=>(S.ration||[]).some(z=>String(z.name).split(/[\/()]/).some(w=>w.trim().length>=2&&seg.toLowerCase().includes(w.trim().toLowerCase())));
-const INCW=/(पगार|salary|सॅलरी|बोनस|bonus|dividend|पेन्शन|pension|refund|रिफंड|परतावा|व्याज|interest|भाडे|rent)/i,RECV=/(आला|आले|आली|जमा|मिळाला|मिळाले|मिळाली|credited|received)/i,SPV=/(भरले|भरला|भरलं|खर्च|paid|spent|दिले|दिला|दिलं|भरा|bought|घेतला|घेतले)/i;
+const BUYSHOP=/(चाहिए|चाहिये|लाना\s*है|लानी\s*है|लाना|खत्म|ख़त्म|finished|ran\s+out|out\s+of|need|पाहिजे|हवे|हवा|हवी|यादीत\s+टाका|to\s+(?:the\s+)?list|आणायचा|आणायचे|आणायचं|आणायची|आणायला|आणावे|आणावा|आणा|लागेल|लागते|buy|need to get|to buy)/i,rnHit2=seg=>(S.ration||[]).some(z=>String(z.name).split(/[\/()]/).some(w=>w.trim().length>=2&&seg.toLowerCase().includes(w.trim().toLowerCase())));
+const INCW=/(सैलरी|किराया|ब्याज|तनख्वाह|वेतन|पगार|salary|सॅलरी|बोनस|bonus|dividend|पेन्शन|pension|refund|रिफंड|परतावा|व्याज|interest|भाडे|rent)/i,RECV0=/(आला|आले|आली|जमा|मिळाला|मिळाले|मिळाली|credited|received|(?:^|\s)(?:आया|मिला|मिली|मिले)(?=\s|$)|(?:सैलरी|किराया|ब्याज|तनख्वाह|वेतन|रिफंड|बोनस)[^.]*\sआई(?=\s|$))/i,RECV={test:z=>RECV0.test(z)},SPV=/(भरले|भरला|भरलं|खर्च|paid|spent|दिले|दिला|दिलं|भरा|bought|घेतला|घेतले)/i;
 function dateNum(seg){let m=seg.match(/(\d{1,2})\s*(?:तारखेला|तारीख(?:ला)?|तारखे)/)||seg.match(/\bon\s+(?:the\s+)?(\d{1,2})(?:st|nd|rd|th)?\b/i)||seg.match(/\b(\d{1,2})(?:st|nd|rd|th)\b/i);if(!m)return null;const d=+m[1];if(d<1||d>31)return null;const t=new Date(),p=n=>String(n).padStart(2,'0');let y=t.getFullYear(),mo=t.getMonth();if(d<t.getDate()){mo++;if(mo>11){mo=0;y++}}return{iso:y+'-'+p(mo+1)+'-'+p(d),rest:seg.replace(m[0],' ').replace(/\bthe\b/i,' ').replace(/\s+/g,' ').trim()}}
-const RECVSTOP=/(?:^|\s)(?:आला|आले|आली|जमा|झाला|झाले|मिळाला|मिळाले|मिळाली|credited|received|got|of|ला)(?=\s|$)/gi;
+const RECVSTOP=/(?:^|\s)(?:आया|आई|मिला|मिली|मिले|हुआ|हुई|आला|आले|आली|जमा|झाला|झाले|मिळाला|मिळाले|मिळाली|credited|received|got|of|ला)(?=\s|$)/gi;
 function one(seg,hadRem,cur,out){seg=seg.replace(/^(?:मला|me|आज|अरे|बर)\s+/i,'').trim();if(!seg)return;
  if(!hadRem&&!cur){const dn=dateNum(seg);if(dn&&dn.rest){const y0=due(dn.rest)||{k:'task',title:dn.rest,due:'',rem:''};y0.due=dn.iso;out.push(y0);return}}
  if(hadRem){let tk=due(seg)||{k:'task',title:seg,due:'',rem:''};if(!tk.rem){const d=new Date(Date.now()+36e5),p=n=>String(n).padStart(2,'0'),dd=tk.due||d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());tk.due=dd;tk.rem=dd+'T'+(tk.due&&tk.due!=TD()?'09:00':p(d.getHours())+':'+p(d.getMinutes()));tk.autoRem=1}out.push(tk);return}
  const nums=(seg.match(/\d+(?:\.\d+)?/g)||[]).map(Number),known=window.IQ&&IQ.guessCat?IQ.guessCat(seg):'',timeW=TIMEW.test(seg);
  let amt=0;if(nums.length){const strong=/(?:वाजता|बजे|\bam\b|\bpm\b|a\.m|p\.m)/i.test(seg)||/(?:उद्या|परवा|tomorrow|today)\s+(?:at\s+)?\d+(?!\d)/i.test(seg)||/\bat\s+\d/i.test(seg);amt=(strong&&!cur)?0:nums[nums.length-1]; if(!cur&&TIMEW.test(seg)&&/(उद्या|परवा|tomorrow)/i.test(seg))amt=0}
- if(amt>0){if(!/(maid|कामवाली|बाई|नोकर|driver|staff|ड्रायव्हर|cook|स्वयंपाकी)\s+(?:salary|पगार|सॅलरी)/i.test(seg)&&(RECV.test(seg)||(/\bgot\b/i.test(seg)&&INCW.test(seg))||(INCW.test(seg)&&!/(भाडे|rent)/i.test(seg)))&&!SPV.test(seg)){const note=seg.replace(/\d+(?:\.\d+)?/,' ').replace(RECVSTOP,' ').replace(/\s+/g,' ').trim();out.push({k:'income',amt,note:note||L('Income','उत्पन्न')});return}
+ if(amt>0){if(!/(maid|कामवाली|मोलकरीण|बाई|नोकर|driver|staff|ड्रायव्हर|cook|स्वयंपाकी|वॉचमन|माळी)\S*\s+(?:salary|पगार|सॅलरी)/i.test(seg)&&(RECV.test(seg)||(/\bgot\b/i.test(seg)&&INCW.test(seg))||(INCW.test(seg)&&!/(भाडे|किराया|rent)/i.test(seg)))&&!SPV.test(seg)){const note=seg.replace(/\d+(?:\.\d+)?/,' ').replace(RECVSTOP,' ').replace(/\s+/g,' ').trim();out.push({k:'income',amt,note:note||L('Income','उत्पन्न')});return}
   const u=udhOf(seg,amt);if(u){out.push({k:'udh',who:u.who.replace(/(?:ला|ना)$/,''),dir:u.dir,amt});return}
   let note=seg.replace(/\d+(?:\.\d+)?/,' ').replace(STOP,' ').replace(/साठी\b/g,' ').replace(/\s+/g,' ').trim();
   note=note.replace(/^(?:चा|चे|ची|च्या)\s+/,'').trim();const cat=(window.IQ&&IQ.guessCat?IQ.guessCat(note||seg):'')||'Other';
   out.push({k:'spend',amt,cat,note:note||L('Expense','खर्च')});return}
  if(known&&PASTV.test(seg)&&!BUY2.test(seg)){const note=seg.replace(STOP,' ').replace(/\s+/g,' ').trim()||seg;out.push({k:'spend0',note,cat:known});return}
  const y=due(seg);
+ {const SM=/\s*(?:खत्म\s*हो\s*(?:गया|गई|गए)|finished|ran\s+out|संपले|संपला|संपली|संपलं|संपलेत|संपल्या|संपत\s*आले|संपत\s*आला|संपत\s*आली)\s*(?:आहे|आहेत)?\s*$/;if(!(y&&(y.due||y.rem))&&SM.test(seg)&&seg.split(/\s+/).length<=4&&!/\d/.test(seg)){out.push({k:'shop',name:seg.replace(SM,'').trim()||seg});return}}
  if(!(y&&(y.due||y.rem))&&(BUY2.test(seg)||GRO2.test(seg)||rnHit2(seg))&&!/(जा|करा|भरा|द्या|फोन|भेटा|call|pay|go|attend|meet|submit|renew|visit|book|clean)\b/i.test(seg)&&(GRO2.test(seg)||rnHit2(seg)||BUYSHOP.test(seg))){out.push({k:'shop',name:seg.replace(BUY2,' ').replace(/\s+/g,' ').trim()||seg});return}
  out.push(y||{k:'task',title:seg,due:'',rem:''})}
 window.__otParse=parse;
@@ -2611,10 +2620,11 @@ async function commit(items){const saved=[];
   x.line=line}
  await save();return saved}
 const key={t:'tasks',u:'udh',s:'spend',h:'shop'};
-async function otSave(text){const items=parse(text);if(!items.length){toast(L('Nothing understood','काही समजले नाही'));return 0}
+async function otSave(text){const items=parse(numWords(dg(String(text))));if(!items.length){toast(L('Nothing understood','काही समजले नाही'));return 0}
  const saved=await commit(items);LAST=saved;
  mo(`<h2>✔ ${L('Saved','सेव्ह झाले')}</h2><div class="mu" style="margin-bottom:6px;word-break:break-word">“${esc(String(text).slice(0,120))}”</div>${items.map(x=>`<div class="card" style="padding:8px">${esc(x.line)}</div>`).join('')}<div class="row sp" style="margin-top:10px"><button class="btn g" data-a="otUndo">↶ ${L('Undo','पूर्ववत')}</button><button class="btn" data-a="closeM">${L('OK','ठीक आहे')}</button></div>`);
  clearTimeout(window.__otT);window.__otT=setTimeout(()=>{const m=$('#m');if(m&&m.style.display!='none'&&/otUndo/.test($('#mb').innerHTML))closeM()},7000);
+ try{window.__budChk&&window.__budChk()}catch(e){}
  render();return items.length}
 window.__otSave=otSave;
 FA.otUndo=async()=>{clearTimeout(window.__otT);for(const s of LAST){const k=key[s.k];S[k]=(S[k]||[]).filter(z=>z.id!=s.id)}LAST=[];await save();closeM();toast('↶');render()};
@@ -2623,8 +2633,9 @@ FA.otSend=async()=>{const v=($('#otx')||{}).value||'';if(!v.trim())return;closeM
 /* --- spoken number words (Marathi / Hindi / English) -> digits --- */
 const NW={};const add=(v,ws)=>ws.split(' ').forEach(w=>NW[w]=v);
 add(1,'एक one');add(2,'दोन दो two');add(3,'तीन three');add(4,'चार four');add(5,'पाच पांच पाँच five');add(6,'सहा छह छे six');add(7,'सात seven');add(8,'आठ eight');add(9,'नऊ नौ nine');add(10,'दहा दस ten');add(11,'अकरा ग्यारह eleven');add(12,'बारा बारह twelve');add(13,'तेरा तेरह thirteen');add(14,'चौदा चौदह fourteen');add(15,'पंधरा पंद्रह fifteen');add(16,'सोळा सोलह sixteen');add(17,'सतरा सत्रह seventeen');add(18,'अठरा अठारह eighteen');add(19,'एकोणीस उन्नीस nineteen');add(20,'वीस बीस twenty');add(25,'पंचवीस पच्चीस');add(30,'तीस thirty');add(35,'पस्तीस पैंतीस');add(40,'चाळीस चालीस forty');add(45,'पंचेचाळीस पैंतालीस');add(50,'पन्नास पचास fifty');add(55,'पंचावन्न पचपन');add(60,'साठ sixty');add(65,'पासष्ट पैंसठ');add(70,'सत्तर seventy');add(75,'पंच्याहत्तर पचहत्तर');add(80,'ऐंशी अस्सी eighty');add(90,'नव्वद नब्बे ninety');add(100,'शंभर');add(150,'दीडशे');add(250,'अडीचशे');
+[ [1,'एक'],[2,'दोन'],[3,'तीन'],[4,'चार'],[5,'पाच'],[6,'सहा'],[7,'सात'],[8,'आठ'],[9,'नऊ'],[10,'दहा'],[11,'अकरा'],[12,'बारा'],[13,'तेरा'],[14,'चौदा'],[15,'पंधरा'],[16,'सोळा'],[17,'सतरा'],[18,'अठरा'],[19,'एकोणीस'],[20,'वीस'],[21,'एकवीस'],[22,'बावीस'],[23,'तेवीस'],[24,'चोवीस'],[25,'पंचवीस'],[26,'सव्वीस'],[27,'सत्तावीस'],[28,'अठ्ठावीस'],[29,'एकोणतीस'],[30,'तीस'],[31,'एकतीस'],[32,'बत्तीस'],[33,'तेहेतीस'],[34,'चौतीस'],[35,'पस्तीस'],[36,'छत्तीस'],[37,'सदतीस'],[38,'अडतीस'],[39,'एकोणचाळीस'],[40,'चाळीस'],[41,'एक्केचाळीस'],[42,'बेचाळीस'],[43,'त्रेचाळीस'],[44,'चव्वेचाळीस'],[45,'पंचेचाळीस'],[46,'सेहेचाळीस'],[47,'सत्तेचाळीस'],[48,'अठ्ठेचाळीस'],[49,'एकोणपन्नास'],[50,'पन्नास'],[51,'एक्कावन्न'],[52,'बावन्न'],[53,'त्रेपन्न'],[54,'चोपन्न'],[55,'पंचावन्न'],[56,'छप्पन्न'],[57,'सत्तावन्न'],[58,'अठ्ठावन्न'],[59,'एकोणसाठ'],[60,'साठ'],[61,'एकसष्ट'],[62,'बासष्ट'],[63,'त्रेसष्ट'],[64,'चौसष्ट'],[65,'पासष्ट'],[66,'सहासष्ट'],[67,'सदुसष्ट'],[68,'अडुसष्ट'],[69,'एकोणसत्तर'],[70,'सत्तर'],[71,'एक्काहत्तर'],[72,'बाहत्तर'],[73,'त्र्याहत्तर'],[74,'चौऱ्याहत्तर'],[75,'पंचाहत्तर'],[76,'शहात्तर'],[77,'सत्याहत्तर'],[78,'अठ्ठ्याहत्तर'],[79,'एकोणऐंशी'],[80,'ऐंशी'],[81,'एक्क्याऐंशी'],[82,'ब्याऐंशी'],[83,'त्र्याऐंशी'],[84,'चौऱ्याऐंशी'],[85,'पंच्याऐंशी'],[86,'शहाऐंशी'],[87,'सत्त्याऐंशी'],[88,'अठ्ठ्याऐंशी'],[89,'एकोणनव्वद'],[90,'नव्वद'],[91,'एक्क्याण्णव'],[92,'ब्याण्णव'],[93,'त्र्याण्णव'],[94,'चौऱ्याण्णव'],[95,'पंच्याण्णव'],[96,'शहाण्णव'],[97,'सत्त्याण्णव'],[98,'अठ्ठ्याण्णव'],[99,'नव्व्याण्णव'],[100,'शंभर'],[21,'इक्कीस'],[22,'बाईस'],[23,'तेईस'],[24,'चौबीस'],[25,'पच्चीस'],[26,'छब्बीस'],[27,'सत्ताईस'],[28,'अट्ठाईस'],[29,'उनतीस'],[30,'तीस'],[31,'इकतीस'],[32,'बत्तीस'],[33,'तैंतीस'],[34,'चौंतीस'],[35,'पैंतीस'],[36,'छत्तीस'],[37,'सैंतीस'],[38,'अड़तीस'],[39,'उनतालीस'],[40,'चालीस'],[41,'इकतालीस'],[42,'बयालीस'],[43,'तैंतालीस'],[44,'चवालीस'],[45,'पैंतालीस'],[46,'छियालीस'],[47,'सैंतालीस'],[48,'अड़तालीस'],[49,'उनचास'],[50,'पचास'],[51,'इक्यावन'],[52,'बावन'],[53,'तिरपन'],[54,'चौवन'],[55,'पचपन'],[56,'छप्पन'],[57,'सत्तावन'],[58,'अट्ठावन'],[59,'उनसठ'],[60,'साठ'],[61,'इकसठ'],[62,'बासठ'],[63,'तिरसठ'],[64,'चौंसठ'],[65,'पैंसठ'],[66,'छियासठ'],[67,'सड़सठ'],[68,'अड़सठ'],[69,'उनहत्तर'],[70,'सत्तर'],[71,'इकहत्तर'],[72,'बहत्तर'],[73,'तिहत्तर'],[74,'चौहत्तर'],[75,'पचहत्तर'],[76,'छिहत्तर'],[77,'सतहत्तर'],[78,'अठहत्तर'],[79,'उनासी'],[80,'अस्सी'],[81,'इक्यासी'],[82,'बयासी'],[83,'तिरासी'],[84,'चौरासी'],[85,'पचासी'],[86,'छियासी'],[87,'सत्तासी'],[88,'अट्ठासी'],[89,'नवासी'],[90,'नब्बे'],[91,'इक्यानवे'],[92,'बानवे'],[93,'तिरानवे'],[94,'चौरानवे'],[95,'पंचानवे'],[96,'छियानवे'],[97,'सत्तानवे'],[98,'अट्ठानवे'],[99,'निन्यानवे'] ].forEach(([v,w])=>{if(NW[w]==null)NW[w]=v});
 const HUN=/^(शे|सौ|hundred)$/i,THO=/^(हजार|हज़ार|thousand)$/i;
-function numWords(txt){txt=String(txt).replace(/(\d+(?:\.\d+)?)\s*(?:लाख|lakh|lac)\b/ig,(z,n)=>String(n*1e5)).replace(/(\d+(?:\.\d+)?)\s*(?:हजार|हज़ार|thousand)/ig,(z,n)=>String(Math.round(n*1000))).replace(/(\d+(?:\.\d+)?)\s*(?:सौ|शे|hundred)(?![\u0900-\u097Fa-z])/ig,(z,n)=>String(Math.round(n*100)));const tk=txt.split(/\s+/),out=[];let i=0;const PU=[];
+function numWords(txt){txt=String(txt).replace(/\b(one|two|three|four|five|six|seven|eight|nine)\s+(ten|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)\b(?!\s*(?:hundred|thousand|lakh))/ig,'$1 hundred $2').replace(/(\d+(?:\.\d+)?)\s*(?:लाख|lakh|lac)\b/ig,(z,n)=>String(n*1e5)).replace(/(\d+(?:\.\d+)?)\s*(?:हजार|हज़ार|thousand)/ig,(z,n)=>String(Math.round(n*1000))).replace(/(\d+(?:\.\d+)?)\s*(?:सौ|शे|hundred)(?![\u0900-\u097Fa-z])/ig,(z,n)=>String(Math.round(n*100)));const tk=txt.split(/\s+/),out=[];let i=0;const PU=[];
  const FR=w=>{let m;const u=x=>NW[x]!=null&&NW[x]<100?NW[x]:null;
   if((m=w.match(/^सव्वा(.*?)(शे|सौ|हजार)$/))&&(m[1]==''||u(m[1])!=null))return((m[1]?u(m[1]):1)+.25)*(m[2]=='हजार'?1000:100);
   if((m=w.match(/^साडे(.+?)(शे|सौ|हजार)$/))&&u(m[1])!=null)return(u(m[1])+.5)*(m[2]=='हजार'?1000:100);
@@ -2638,7 +2649,49 @@ function numWords(txt){txt=String(txt).replace(/(\d+(?:\.\d+)?)\s*(?:लाख|l
   const v=tot+cur,pu=(tk[j-1].match(/[,;.।]+$/)||[''])[0];if(n==1&&v<10&&only1){out.push(tk[i]);i++;continue}out.push(String(v)+pu);i=j}
  return out.join(' ')}
 window.__numWords=numWords;
-function best(alts){let b=null,bs=-1;for(const a of alts){const t=numWords(dg(a)),p=parse(t),sc=p.length*2+p.filter(x=>x.amt||x.due).length*2;if(sc>bs){bs=sc;b=t}}return b||''}
+/* v33: Marathi speech-repair layer (phonetic lexicon) */
+let EXTRA=`पेट्रोल डिझेल सीएनजी गॅस सिलिंडर रिचार्ज वीज पाणी बिल भाडे भाडं घरभाडे किराणा भाजी भाजीपाला फळे फळं दूध दही ताक तूप लोणी पनीर अंडी अंडे ब्रेड बिस्किट चहा कॉफी साखर गूळ मीठ तेल तांदूळ गहू ज्वारी बाजरी डाळ तूरडाळ मूगडाळ हरभरा मसाला हळद मिरची कांदा बटाटा टोमॅटो लसूण आले कोथिंबीर लिंबू केळी सफरचंद संत्री द्राक्षे आंबा पेरू डाळिंब नारळ पोहे साबुदाणा रवा मैदा बेसन शेंगदाणे खोबरे जिरे मोहरी हिंग साबण शाम्पू टूथपेस्ट ब्रश पावडर फिनेल डिटर्जंट सर्फ झाडू कचरा पिशवी
+जेवण नाश्ता नाष्टा जेवणाचे दुपारचे रात्रीचे सकाळचे हॉटेल ढाबा पार्सल मिसळ वडापाव समोसा भेळ पाणीपुरी इडली डोसा उपमा थालीपीठ बिर्याणी पिझ्झा बर्गर सँडविच आईस्क्रीम चॉकलेट केक मिठाई पेढे लाडू जिलेबी ज्यूस लस्सी सरबत
+रिक्षा टॅक्सी कॅब ओला उबर बस ट्रेन रेल्वे मेट्रो विमान तिकीट पार्किंग टोल प्रवास सहल
+औषध औषधे गोळ्या दवाखाना डॉक्टर हॉस्पिटल तपासणी इंजेक्शन मेडिकल चष्मा दवा
+शाळा फी शिकवणी क्लास पुस्तक पुस्तके वही पेन पेन्सिल गणवेश बूट कपडे चप्पल साडी शर्ट पँट जीन्स कुर्ता
+पगार बोनस भाडेकरू कमिशन व्याज परतावा परत मिळाले मिळाले जमा आले आला आली
+उधार उसने कर्ज हप्ता विमा प्रीमियम पॉलिसी हफ्ता कर्जाचा
+भरले भरला भरली भरलं भरल घेतले घेतला घेतली घेतलं घेतल दिले दिला दिली दिलं दिल केले केला केली केलं खर्च झाले झाला झाली झालं लागले लागला लागली गेले गेला गेली पाठवले पाठवला पाठवली दिलेले घेतलेले पडले पडला
+खरेदी विकत आणले आणला आणली आणायचे आणायचं आणायचा आण पाहिजे पाहिजेत हवे हवा हवी हवं संपले संपला संपली संपलं संपलेय
+आठवण आठवण करून दे विसरू नको विसरू नका लक्षात ठेव रिमाइंड रिमाइंडर कर करा करायचे करायचं करायचा जायचे जायचं जायचा जायला भेटायचे भेटायचं भेटायला फोन कॉल मीटिंग बैठक अपॉइंटमेंट
+आज उद्या परवा काल परवाच सकाळी दुपारी संध्याकाळी रात्री सकाळ दुपार संध्याकाळ रात्र वाजता वाजले वाजून मिनिटे मिनिटांनी तासाने तासांनी तारखेला तारीख महिन्याला आठवड्याला रोज दररोज
+सोमवार मंगळवार बुधवार गुरुवार शुक्रवार शनिवार रविवार जानेवारी फेब्रुवारी मार्च एप्रिल मे जून जुलै ऑगस्ट सप्टेंबर ऑक्टोबर नोव्हेंबर डिसेंबर
+आई बाबा वडील आजी आजोबा काका काकू मामा मामी मावशी आत्या दादा ताई भाऊ बहीण मित्र मैत्रीण शेजारी कामवाली मोलकरीण दूधवाला पेपरवाला भाजीवाला धोबी न्हावी सलून पार्लर
+रुपये रुपयात रुपयांत रुपयांना रुपयाला रुपयांमध्ये रुपया रुपयांचे रुपयांचा रुपयाचे रु हजार शे सौ लाख कोटी सव्वा दीड सवा साडे पावणे अडीच
+सर्व्हिसिंग दुरुस्ती रिपेअर गॅरेज पंक्चर टायर बॅटरी मोबाईल लॅपटॉप चार्जर इअरफोन इंटरनेट वायफाय सबस्क्रिप्शन नेटफ्लिक्स सिनेमा मूव्ही नाटक गिफ्ट भेट वाढदिवस लग्न देणगी दान मंदिर प्रसाद पूजा फुले हार
+जिम योगा जलतरण लॉन्ड्री इस्त्री केस कापले दाढी मसाज मेस डबा टिफिन पाणी जार टँकर कर प्रॉपर्टी देखभाल सोसायटी मेंटेनन्स
+नाही नको थांब ठेव घ्या द्या बघा सांगा लिहा उघडा बंद
+सोमवारी मंगळवारी बुधवारी गुरुवारी शुक्रवारी शनिवारी रविवारी कडून कडे कडेस मला तुला त्याला तिला आम्हाला जायचं जायचे
+मग आणि आणखी तसेच तसंच शिवाय पण किंवा म्हणजे रु रू को से लिए दिए लिया दिया का की के में पर दो सौ डेढ़ ढाई अढ़ाई साढ़े पौने सवा सौ शे हज़ार हजार रुपए रुपये रूपये उधार उसने ऑटो ऑफिस केस कॅश कार्ड यूपीआय ने च्या काल आज उद्या`;
+(function(){const u='दोन तीन चार पाच सहा सात आठ नऊ'.split(' ');const x=[];u.forEach(n=>{x.push(n+'शे',n+'शेच');['साडे','पावणे'].forEach(p=>x.push(p+n+'शे'))});x.push('शंभर','सव्वाशे','दीडशे','अडीचशे','सव्वाशे','साडेतीनशे','पावणेदोनशे','एकशे','बाराशे','सतराशे','अठराशे','दीडहजार','अडीचहजार','सव्वाहजार','साडेतीनहजार');'वीस तीस चाळीस पन्नास साठ सत्तर ऐंशी नव्वद पंचवीस पस्तीस पंचेचाळीस पंच्याहत्तर पंचाहत्तर पाऊणशे'.split(' ').forEach(w=>x.push(w));EXTRA+=' '+x.join(' ')})();
+const PKM={'ँ':'','ं':'','ः':'','़':'','्':'','ी':'ि','ू':'ु','ॉ':'ो','ॅ':'े','ै':'े','ौ':'ो','ृ':'रि','ई':'इ','ऊ':'उ','ऐ':'ए','औ':'ओ','ऑ':'ओ','ॲ':'ए','ण':'न','ळ':'ल','ऱ':'र','श':'स','ष':'स','ख':'क','घ':'ग','छ':'च','झ':'ज','ठ':'ट','ढ':'ड','थ':'त','ध':'द','फ':'प','भ':'ब','व':'ब','ङ':'न','ञ':'न','ज्ञ':'ग'};
+const PK=w=>{let o='',p='';for(const ch of w.normalize('NFC')){const m=PKM[ch];const c=m===undefined?ch:m;if(c&&c!==p)o+=c;if(c)p=c}return o};
+const DEVR=/[\u0900-\u097F]/;
+const SUF=['च्या','साठी','मध्ये','कडून','कडे','पर्यंत','ला','ना','ने','चा','ची','चे','चं','वर','त','ात'];
+let LEXM=null;
+function lexm(){if(LEXM)return LEXM;const W=new Set();
+ EXTRA.split(/\s+/).forEach(w=>w&&DEVR.test(w)&&W.add(w));Object.keys(NW).forEach(w=>DEVR.test(w)&&W.add(w));
+ [REM,GRO2,ITEMX,BUYSHOP,INCW,PASTV,TIMEW,STOP,NOISE].forEach(r=>{try{(r.source.match(/[\u0900-\u097F]+/g)||[]).forEach(w=>W.add(w))}catch(e){}});
+ const M=new Map(),D=new Map();
+ for(const w of W){if(w.length<1)continue;const k=PK(w);if(k.length<1)continue;if(!M.has(k))M.set(k,w);if(k.length>=6){for(let i=0;i<k.length;i++){const d=k.slice(0,i)+k.slice(i+1);if(!D.has(d))D.set(d,[]);D.get(d).push(k)}}}
+ return LEXM={W,M,D}}
+function fixTok(t){if(!DEVR.test(t)||/[A-Za-z0-9]/.test(t))return t;const L=lexm();if(L.W.has(t))return t;
+ const one=(s,pre)=>{if(s.length<2)return null;if(L.W.has(s))return s;const k=PK(s);if(L.M.has(k))return L.M.get(k);
+  if(k.length>=6){const c=new Set();for(let i=0;i<k.length;i++){const d=k.slice(0,i)+k.slice(i+1);(L.D.get(d)||[]).forEach(x=>c.add(x))}
+   if(L.D.has(k))L.D.get(k).forEach(x=>c.add(x));c.delete(k);if(c.size===1){const kk=[...c][0];if(L.M.has(kk)&&Math.abs(kk.length-k.length)===1)return L.M.get(kk)}}return null};
+ const r=one(t);if(r)return r;
+ for(const s of SUF){if(t.length-s.length>=3&&t.endsWith(s)){const st=t.slice(0,-s.length);const r2=one(st);if(r2)return r2+s}}
+ return t}
+function fixText(x){return String(x||'').replace(/रू(?=[\s.,]|$)/g,'रु').replace(/(\S)\s+शे\s+(?=[₹\d०-९]|Rs|रु|[\u0900-\u097F]+\s+(?:उधार|उसने|लिए|दिए))/g,'$1 से ').replace(/रूप(ये|या|यां)/g,'रुप$1').split(/(\s+)/).map(p=>{const m=p.match(/^([^\u0900-\u097FA-Za-z0-9]*)(.*?)([^\u0900-\u097FA-Za-z0-9]*)$/);return m&&m[2]?m[1]+fixTok(m[2])+m[3]:p}).join('')}
+window.__otFix=fixText;
+
+function best(alts){let b=null,bs=-1;for(const a of alts){const t=numWords(dg(fixText(a))),p=parse(t),sc=p.length*2+p.filter(x=>x.amt||x.due).length*2;if(sc>bs){bs=sc;b=t}}return b||''}
 window.__otBest=best;
 /* --- full-screen listening screen --- */
 const LANGS=[['mr-IN','मराठी'],['hi-IN','हिंदी'],['en-IN','English']];
@@ -2647,12 +2700,14 @@ function ov(html){let e=document.getElementById('otov');if(!e){e=document.create
 function ovClose(){const e=document.getElementById('otov');if(e)e.style.display='none'}
 function stopRec(drop){if(rec){rec.__drop=!!drop;try{rec.stop()}catch(e){}}}
 FA.otX=()=>{stopRec(true);ovClose()};
-FA.otLang=l=>{S.set.vlang=l;save()};
+const LG=[['mr-IN','मराठी'],['hi-IN','हिंदी'],['en-IN','English']];
+function lgChips(){const c=vl();return LG.map(([k,n])=>`<button class="otlc${c==k?' on':''}" data-a="otLang" data-id="${k}">${n}</button>`).join('')}
+FA.otLang=l=>{S.set.vlang=l;save();const e=document.getElementById('otlg');if(e)e.innerHTML=lgChips();if(rec){stopRec(true);setTimeout(()=>FA.otTap(),250)}};
 let SRH=null;
 function circle(state,txt){const e=document.getElementById('otov');if(!e)return;const c=e.querySelector('.otm');c.className='otm '+state;e.querySelector('.otl2').textContent=txt||''}
 FA.otGo=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){toast(L('Voice not supported in this browser – type instead','या ब्राउझरमध्ये व्हॉइस चालत नाही – टाइप करा'));FA.otType();return}
  closeM();if(rec)stopRec(true);
- ov(`<button class="otx" data-a="otX" aria-label="${L('Close','बंद')}">✕</button><div class="otm idle" data-a="otTap"><div class="otc"><span class="otk">🎤</span><b class="otw">${L('Tap to talk','टॅप करा आणि बोला')}</b></div></div><div class="otl2" id="ott"></div>`)};
+ ov(`<button class="otx" data-a="otX" aria-label="${L('Close','बंद')}">✕</button><div class="otm idle" data-a="otTap"><div class="otc"><span class="otk">🎤</span><b class="otw">${L('Tap to talk','टॅप करा आणि बोला')}</b></div></div><div class="otl2" id="ott"></div><div class="otlg" id="otlg">${lgChips()}</div>`)};
 let ERR='',alt=0;
 FA.otTap=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return;
  if(rec){stopRec(false);return}
@@ -2671,6 +2726,12 @@ FA.otTap=()=>{const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 FA.otStop=()=>stopRec(false);
 /* home strip */
 const vh=V.home;V.home=()=>{let h=vh();const i=h.indexOf('<div class="qrow">');if(i<0)return h;const j=h.indexOf('</div></div>',i);const strip=`<div class="qrow"><div class="qa otb" data-a="otGo" style="font-weight:600">🎤 <span>${L('Tap & speak: petrol 500 · tea 20 · reminder…','टॅप करा व बोला: पेट्रोल ५०० · चहा २० · आठवण…')}</span></div><button class="qb" data-a="otType" aria-label="${L('Type','लिहा')}">⌨</button><button class="qb" data-a="scan" aria-label="${L('Scan','स्कॅन')}">📷</button></div>`;const e=h.indexOf('</div>',h.indexOf('</div>',h.indexOf('data-a="scan"',i))+0);const end=h.indexOf('</div>',h.indexOf('data-a="scan"',i))+6;return h.slice(0,i)+strip+h.slice(end)};
+
+/* v32: every quick-entry path uses the one-tap parser */
+FA.qaStart=()=>FA.otGo();FA.vxGo=()=>FA.otGo();
+(function(){const old=FA.hmSay;FA.hmSay=()=>{const i=document.getElementById('hmq'),v=(i&&i.value||'').trim();if(!v)return;let r=[];try{r=parse(numWords(v))}catch(e){}
+ if(r.some(x=>x&&(x.k=='spend'||x.k=='income'||x.k=='udh'||x.k=='spend0'||x.k=='shop'&&!/(संपल|संपला|संपली|finished|out of|not come|आला नाही|आली नाही)/i.test(v)))){if(i)i.value='';otSave(v);return}
+ old&&old()}})();
 })();
 
 </script>
@@ -2732,6 +2793,37 @@ let busy=0;function fix(){if(busy)return;busy=1;try{document.querySelectorAll('#
 const mo=new MutationObserver(()=>{clearTimeout(fix.t);fix.t=setTimeout(fix,60)});
 document.addEventListener('DOMContentLoaded',()=>{const r=document.body;mo.observe(r,{childList:true,subtree:true});fix()});
 if(document.body){mo.observe(document.body,{childList:true,subtree:true})}})();
+
+/* v31: friendly empty states (icon + add button) */
+(function(){const RX=/^\s*(अजून[^.]{0,30}(नाही|नाहीत)|इथे काही नाही|काही नाही|यादी रिकामी|Nothing|No .{0,25} yet|Empty|— none —)/i;
+let busy=0;
+function emp(){if(busy)return;busy=1;try{const v=document.querySelector('#v');if(!v)return;
+ v.querySelectorAll('p.mu,div.mu').forEach(e=>{if(e.classList.contains('emp')||e.children.length>1||e.textContent.length>140)return;if(!RX.test(e.textContent))return;if(e.closest('.hmin,.hm-sheet,#otov'))return;
+  e.classList.add('emp');
+  const add=[...v.querySelectorAll('button.btn[data-a]')].find(b=>!b.classList.contains('g')&&/^[\s＋+]/.test(b.textContent)&&!b.closest('.emp'));
+  if(add&&!e.querySelector('.empb')){const b=document.createElement('button');b.className='btn empb';b.setAttribute('data-a',add.getAttribute('data-a'));const id=add.getAttribute('data-id');if(id!=null)b.setAttribute('data-id',id);b.textContent=add.textContent.trim();e.appendChild(document.createElement('br'));e.appendChild(b)}})}catch(x){}busy=0}
+const mo=new MutationObserver(()=>{clearTimeout(emp.t);emp.t=setTimeout(emp,80)});
+const go=()=>{if(document.body){mo.observe(document.body,{childList:true,subtree:true});emp()}};
+if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})();
+
+</script>
+<script>
+/* ===== v37: monthly budget (offline, on-device) ===== */
+(function(){
+const L=(e,m)=>S.set.lang=='mr'?m:e,m0=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+const monthOut=()=>{const mk=TD().slice(0,7);return(S.spend||[]).filter(x=>x.type!='in'&&String(x.date||'').slice(0,7)==mk).reduce((a,x)=>a+(+x.amt||0),0)};
+function card(){const b=+S.set.budget||0,o=monthOut();
+ if(!b)return `<div class="card"><div class="row sp"><div><b>${L('Monthly budget','मासिक बजेट')}</b><div class="mu">${L('Set a limit and get a warning at 80%','मर्यादा ठरवा, ८०% झाल्यावर इशारा मिळेल')}</div></div><button class="btn s" data-a="budSet">＋ ${L('Set','ठरवा')}</button></div></div>`;
+ const p=Math.min(100,Math.round(o/b*100)),col=o>b?'#dc2626':p>=80?'#d97706':'#16a34a';
+ return `<div class="card"><div class="row sp"><b>${L('Monthly budget','मासिक बजेट')}</b><button class="btn s g" data-a="budSet">${L('Change','बदला')}</button></div><div style="height:10px;border-radius:6px;background:rgba(127,127,127,.2);margin:10px 0 6px;overflow:hidden"><div style="height:100%;width:${p}%;background:${col}"></div></div><div class="row sp"><span>${m0(o)} / ${m0(b)}</span><b style="color:${col}">${o>b?L('Over by ','जास्त ')+m0(o-b):L('Left ','शिल्लक ')+m0(b-o)}</b></div></div>`}
+const ins=h=>{const c=card();const i=h.indexOf('<div class="card"');return i<0?h+c:h.slice(0,i)+c+h.slice(i)};
+['ex2','exp'].forEach(k=>{const o=V[k];if(o)V[k]=()=>ins(o())});
+FA.budSet=()=>{const m=document.getElementById('mb');m.innerHTML=`<h2>${L('Monthly budget','मासिक बजेट')}</h2><input id="budv" type="number" inputmode="numeric" min="0" placeholder="${L('e.g. 20000','उदा. २००००')}" value="${S.set.budget||''}"><div class="row sp" style="margin-top:12px"><button class="btn g" data-a="budOff">${L('Remove','काढा')}</button><button class="btn" data-a="budSave">${L('Save','सेव्ह')}</button></div>`;document.getElementById('m').style.display='flex'};
+FA.budSave=async()=>{const v=parseFloat(String((document.getElementById('budv')||{}).value||'').replace(/,/g,''));S.set.budget=v>0?v:0;await save();closeM();render()};
+FA.budOff=async()=>{S.set.budget=0;await save();closeM();render()};
+let last=0;
+window.__budChk=()=>{try{const b=+S.set.budget||0;if(!b)return;const o=monthOut(),p=o/b;const lv=p>=1?2:p>=.8?1:0;const key=TD().slice(0,7)+':'+lv;if(lv&&S.set.budWarn!==key){S.set.budWarn=key;save();toast(lv==2?L('Budget crossed: ','बजेट ओलांडले: ')+m0(o)+' / '+m0(b):L('80% of budget used: ','बजेटचे ८०% झाले: ')+m0(o)+' / '+m0(b))}}catch(e){}};
+})();
 
 </script>
 <script>
