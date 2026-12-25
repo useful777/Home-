@@ -57,8 +57,41 @@
  },
  "shortcuts": [
   {
+   "name": "Speak / बोला",
+   "short_name": "बोला",
+   "url": "./index.html?a=speak",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "New expense",
+   "short_name": "खर्च",
+   "url": "./index.html?a=addExp",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
+   "name": "Scan receipt",
+   "short_name": "पावती",
+   "url": "./index.html?a=rcscan",
+   "icons": [
+    {
+     "src": "icon-192.png",
+     "sizes": "192x192"
+    }
+   ]
+  },
+  {
    "name": "New task",
-   "short_name": "New task",
+   "short_name": "काम",
    "url": "./index.html?a=addTask",
    "icons": [
     {
@@ -79,41 +112,8 @@
    ]
   },
   {
-   "name": "Voice task",
-   "short_name": "Voice task",
-   "url": "./index.html?a=voice",
-   "icons": [
-    {
-     "src": "icon-192.png",
-     "sizes": "192x192"
-    }
-   ]
-  },
-  {
-   "name": "New expense",
-   "short_name": "New expense",
-   "url": "./index.html?a=addExp",
-   "icons": [
-    {
-     "src": "icon-192.png",
-     "sizes": "192x192"
-    }
-   ]
-  },
-  {
    "name": "Scan document",
    "short_name": "Scan document",
-   "url": "./index.html?a=scan",
-   "icons": [
-    {
-     "src": "icon-192.png",
-     "sizes": "192x192"
-    }
-   ]
-  },
-  {
-   "name": "Camera – detect everything",
-   "short_name": "Camera",
    "url": "./index.html?a=scan",
    "icons": [
     {

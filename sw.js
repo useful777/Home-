@@ -1,4 +1,4 @@
-const C='mwm-simple42',A=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
+const C='mwm-simple45',A=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!='GET')return;if(new URL(e.request.url).origin!=location.origin)return;
@@ -11,3 +11,5 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.me
   let i=0;for(const f of fd.getAll('files')){if(f&&f.name)await c.put(new URL('_share/f'+(i++)+'|'+encodeURIComponent(f.name),base).href,new Response(f,{headers:{'content-type':f.type||'application/octet-stream'}}))}
  }catch(err){}
  return Response.redirect(new URL('index.html?share=1',self.registration.scope).href,303)})())});
+
+self.addEventListener('notificationclick',e=>{e.notification.close();const a=e.action||(e.notification.data&&e.notification.data.a)||'speak';e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c){c.postMessage({sambhalGo:a});return c.focus()}}return self.clients.openWindow('./index.html?a='+a)}))});
