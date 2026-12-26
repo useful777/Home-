@@ -1,4 +1,4 @@
-const C='mwm-simple55',A=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
+const C='mwm-simple56',A=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C&&x!='mwm-ocr'&&x!='mwm-share').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{if(e.request.method!='GET')return;if(new URL(e.request.url).origin!=location.origin)return;if(/(?:\/ocr-[^\/]+|\/tesseract-core[^\/]*|\/[a-z]{3}\.traineddata\.gz)$/.test(new URL(e.request.url).pathname))return;
