@@ -1,7 +1,7 @@
-const C='mwm-simple46',A=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
+const C='mwm-simple51',A=['./','index.html','manifest.json','icon-192.png','icon-512.png','icon-maskable-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(A)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener('fetch',e=>{if(e.request.method!='GET')return;if(new URL(e.request.url).origin!=location.origin)return;
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!=C&&x!='mwm-ocr'&&x!='mwm-share').map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
+self.addEventListener('fetch',e=>{if(e.request.method!='GET')return;if(new URL(e.request.url).origin!=location.origin)return;if(new URL(e.request.url).pathname.includes('/ocr/'))return;
  e.respondWith(fetch(e.request).then(r=>{const cp=r.clone();caches.open(C).then(c=>c.put(e.request,cp));return r}).catch(()=>caches.match(e.request).then(r=>r||caches.match('index.html'))))});
 
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='POST'||!u.pathname.endsWith('/share-target'))return;
@@ -13,3 +13,5 @@ self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.me
  return Response.redirect(new URL('index.html?share=1',self.registration.scope).href,303)})())});
 
 self.addEventListener('notificationclick',e=>{e.notification.close();const a=e.action||(e.notification.data&&e.notification.data.a)||'speak';e.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(l=>{for(const c of l){if('focus' in c){c.postMessage({sambhalGo:a});return c.focus()}}return self.clients.openWindow('./index.html?a='+a)}))});
+
+self.addEventListener('fetch',e=>{if(e.request.method!='GET')return;const u=new URL(e.request.url);if(u.origin!=location.origin||!u.pathname.includes('/ocr/'))return;e.respondWith(caches.open('mwm-ocr').then(c=>c.match(e.request).then(r=>r||fetch(e.request).then(n=>{if(n.ok)c.put(e.request,n.clone());return n}))))});
